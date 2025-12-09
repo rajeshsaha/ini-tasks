@@ -17,31 +17,6 @@ use Illuminate\Support\Facades\Route;
 
 
 Route::prefix('v1')->group(function () {
-    // API info route
-    Route::get('/', function () {
-        return response()->json([
-            'message' => 'Laravel Task Management API',
-            'version' => '1.0.0',
-            'endpoints' => [
-                'public' => [
-                    'POST /api/register' => 'Register a new user',
-                    'POST /api/login' => 'Login user',
-                ],
-                'protected' => [
-                    'GET /api/user' => 'Get authenticated user',
-                    'POST /api/logout' => 'Logout user',
-                    'GET /api/tasks' => 'Get all tasks',
-                    'POST /api/tasks' => 'Create a new task',
-                    'GET /api/tasks/{id}' => 'Get a specific task',
-                    'PUT/PATCH /api/tasks/{id}' => 'Update a task',
-                    'DELETE /api/tasks/{id}' => 'Delete a task',
-                ],
-            ],
-            'authentication' => 'Bearer Token (Sanctum)',
-        ]);
-    });
-
-
     // Protected routes
     Route::middleware(['web', 'auth:sanctum'])->group(function () {
         Route::get('/user', [AuthController::class, 'me']);
